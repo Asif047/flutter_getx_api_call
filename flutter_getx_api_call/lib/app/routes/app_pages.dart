@@ -12,7 +12,7 @@ class AppPages {
       name: Routes.USER_LIST,
       page: () => UserListView(),
       binding: BindingsBuilder(() {
-        Get.lazyPut<UserController>(() => UserController());
+        Get.lazyPut<UserController>(() => UserController(Get.find()));
       }),
     ),
     GetPage(

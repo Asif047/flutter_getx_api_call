@@ -1,39 +1,35 @@
-import 'package:get/get.dart';
-import '../models/user_model.dart';
-import '../providers/api_provider.dart';
-import '../../core/constants/api_constants.dart';
+
+import 'package:dartz/dartz.dart';
+import 'package:flutter_getx_api_call/app/core/constants/api_constants.dart';
+import 'package:flutter_getx_api_call/app/data/models/response/error_response.dart';
+import 'package:flutter_getx_api_call/app/data/models/user_model.dart';
+import 'package:flutter_getx_api_call/app/data/providers/api_provider.dart';
 
 class UserRepository {
-  final ApiProvider apiProvider;
+  final ApiProvider _apiProvider;
 
-  UserRepository(this.apiProvider);
+  UserRepository(this._apiProvider);
 
-  Future<List<User>> getUsers() async {
-    try {
-      final response = await apiProvider.get(ApiConstants.users);
+  Future<Either<ErrorResponse, List<User>>> getUsers() async {
+    final response = await _apiProvider.get(ApiConstants.users);
 
-      if (response.statusCode == 200) {
-        List<dynamic> data = response.body;
-        return data.map((json) => User.fromJson(json)).toList();
-      } else {
-        throw Exception('Failed to load users');
-      }
-    } catch (e) {
-      throw Exception('Error fetching users: $e');
-    }
+    return response.fold(
+      (error) => Left(error),
+      (apiResponse) {
+        final users = (apiResponse.data as List)
+            .map((user) => User.fromJson(user))
+            .toList();
+        return Right(users);
+      },
+    );
   }
 
-  Future<User> getUserById(int id) async {
-    try {
-      final response = await apiProvider.get('${ApiConstants.users}/$id');
+  Future<Either<ErrorResponse, User>> getUserById(int id) async {
+    final response = await _apiProvider.get('${ApiConstants.users}/$id');
 
-      if (response.statusCode == 200) {
-        return User.fromJson(response.body);
-      } else {
-        throw Exception('Failed to load user');
-      }
-    } catch (e) {
-      throw Exception('Error fetching user: $e');
-    }
+    return response.fold(
+      (error) => Left(error),
+      (apiResponse) => Right(User.fromJson(apiResponse.data)),
+    );
   }
 }

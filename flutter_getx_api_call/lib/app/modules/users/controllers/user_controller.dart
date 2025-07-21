@@ -1,9 +1,12 @@
+
+import 'package:flutter_getx_api_call/app/data/models/user_model.dart';
+import 'package:flutter_getx_api_call/app/data/repositories/user_repository.dart';
 import 'package:get/get.dart';
-import '../../../data/models/user_model.dart';
-import '../../../data/repositories/user_repository.dart';
 
 class UserController extends GetxController {
-  final UserRepository _userRepository = Get.find<UserRepository>();
+  final UserRepository _userRepository;
+
+  UserController(this._userRepository);
 
   final RxList<User> users = <User>[].obs;
   final RxBool isLoading = false.obs;
@@ -17,33 +20,29 @@ class UserController extends GetxController {
   }
 
   Future<void> fetchUsers() async {
-    try {
-      isLoading.value = true;
-      errorMessage.value = '';
-
-      final userList = await _userRepository.getUsers();
-      users.assignAll(userList);
-    } catch (e) {
-      errorMessage.value = e.toString();
-      Get.snackbar('Error', e.toString());
-    } finally {
-      isLoading.value = false;
-    }
+    isLoading.value = true;
+    final result = await _userRepository.getUsers();
+    result.fold(
+      (error) {
+        errorMessage.value = error.message;
+        Get.snackbar('Error', error.message);
+      },
+      (userList) => users.assignAll(userList),
+    );
+    isLoading.value = false;
   }
 
   Future<void> fetchUserById(int id) async {
-    try {
-      isLoading.value = true;
-      errorMessage.value = '';
-
-      final user = await _userRepository.getUserById(id);
-      selectedUser.value = user;
-    } catch (e) {
-      errorMessage.value = e.toString();
-      Get.snackbar('Error', e.toString());
-    } finally {
-      isLoading.value = false;
-    }
+    isLoading.value = true;
+    final result = await _userRepository.getUserById(id);
+    result.fold(
+      (error) {
+        errorMessage.value = error.message;
+        Get.snackbar('Error', error.message);
+      },
+      (user) => selectedUser.value = user,
+    );
+    isLoading.value = false;
   }
 
   void selectUser(User user) {
