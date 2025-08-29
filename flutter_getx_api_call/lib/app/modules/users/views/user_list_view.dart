@@ -6,8 +6,8 @@ import '../../../widgets/user_card.dart';
 import '../../../widgets/loading_widget.dart';
 import '../../../routes/app_routes.dart';
 
-class UserListView extends StatelessWidget {
-  final UserController controller = Get.find<UserController>();
+class UserListView extends GetView<UserController> {
+  const UserListView({super.key});
 
   @override
   Widget build(BuildContext context) {

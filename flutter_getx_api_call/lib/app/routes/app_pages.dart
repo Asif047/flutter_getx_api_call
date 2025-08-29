@@ -12,14 +12,14 @@ class AppPages {
   static final routes = [
     GetPage(
       name: Routes.USER_LIST,
-      page: () => UserListView(),
+      page: () => const UserListView(),
       binding: BindingsBuilder(() {
         Get.lazyPut<UserController>(() => UserController(Get.find()));
       }),
     ),
     GetPage(
       name: Routes.USER_DETAIL,
-      page: () => UserDetailView(),
+      page: () => const UserDetailView(),
     ),
     GetPage(
       name: Routes.LOGIN,

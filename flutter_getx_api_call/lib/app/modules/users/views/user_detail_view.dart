@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import '../controllers/user_controller.dart';
 import '../../../widgets/custom_app_bar.dart';
 
-class UserDetailView extends StatelessWidget {
-  final UserController controller = Get.find<UserController>();
+class UserDetailView extends GetView<UserController> {
+  const UserDetailView({super.key});
 
   @override
   Widget build(BuildContext context) {
