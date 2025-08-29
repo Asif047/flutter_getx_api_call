@@ -11,7 +11,7 @@ class UserRepository {
   UserRepository(this._apiProvider);
 
   Future<Either<ErrorResponse, List<User>>> getUsers() async {
-    final response = await _apiProvider.get(ApiConstants.users);
+    final response = await _apiProvider.get("https://jsonplaceholder.typicode.com${ApiConstants.users}");
 
     return response.fold(
       (error) => Left(error),

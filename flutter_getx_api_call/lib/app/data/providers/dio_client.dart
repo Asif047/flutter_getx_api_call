@@ -15,7 +15,7 @@ class DioClient {
       ),
     );
 
-    _dio.interceptors.add(LogInterceptor(responseBody: true));
+    _dio.interceptors.add(LogInterceptor(responseBody: true, requestBody: true));
   }
 
   Dio get dio => _dio;

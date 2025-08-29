@@ -23,4 +23,18 @@ class ApiProvider {
       );
     }
   }
+
+  Future<Either<ErrorResponse, ApiResponse>> post(String endpoint, dynamic data) async {
+    try {
+      final response = await _dioClient.dio.post(endpoint, data: data);
+      return Right(ApiResponse(data: response.data));
+    } on DioException catch (e) {
+      return Left(
+        ErrorResponse(
+          statusCode: e.response?.statusCode,
+          message: e.message ?? 'Unknown error',
+        ),
+      );
+    }
+  }
 }
